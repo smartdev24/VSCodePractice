@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Task Manager</title>
+        <meta name="description" content="A small accessible task manager — add, delete, and mark tasks completed." />
+        <link rel="stylesheet" href="./styles.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <div class="container header-row">
+                <div class="header-brand">
+                    <h1 class="site-title">Task Manager</h1>
+                    <p class="site-sub">Add tasks, mark complete, and remove them. Accessible and responsive.</p>
+                </div>
+                <div class="header-actions">
+                    <button id="theme-toggle" class="btn theme-toggle" type="button" aria-pressed="false" aria-label="Toggle light mode">
+                        <span class="theme-icon" aria-hidden="true">🌙</span>
+                        <span class="theme-label">Dark</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="container" id="main" role="main">
+            <section aria-labelledby="task-manager-heading" class="task-app">
+                <h2 id="task-manager-heading">Your Tasks</h2>
+
+                <form id="task-form" class="task-form" aria-describedby="form-help">
+                    <label for="task-input" class="label">Add a new task</label>
+                    <div class="form-row">
+                        <input id="task-input" name="task" type="text" inputmode="text" autocomplete="off" required maxlength="200" placeholder="e.g., Buy groceries" aria-required="true">
+                        <button type="submit" class="btn btn-primary">Add</button>
+                    </div>
+                    <p id="form-help" class="form-help">Press Enter or click Add. Tasks are saved locally in your browser.</p>
+                </form>
+
+                <div class="filter-bar" role="group" aria-label="Filter tasks">
+                    <button class="filter-btn filter-btn-active" data-filter="all" type="button">All</button>
+                    <button class="filter-btn" data-filter="pending" type="button">Pending</button>
+                    <button class="filter-btn" data-filter="completed" type="button">Completed</button>
+                </div>
+
+                <div class="tasks" aria-live="polite" aria-atomic="true">
+                    <ul id="tasks-list" class="tasks-list" role="list" aria-label="Tasks"></ul>
+                </div>
+
+                <div class="toolbar">
+                    <button id="clear-completed" class="btn" type="button">Clear completed</button>
+                    <div id="task-count" class="task-count" aria-live="polite">0 tasks</div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <div class="container">
+                <small>Built with semantic HTML, modern CSS, and accessible JavaScript.</small>
+            </div>
+        </footer>
+
+        <script src="./app.js" defer></script>
+    </body>
+</html>
